@@ -1,3 +1,5 @@
+from logger import log_operation
+
 class Node:
   def __init__(self, key, value, left=None, right=None):
     self.key = key
@@ -5,7 +7,7 @@ class Node:
     self.left = left
     self.right = right
 
-class BinarySearchTree:
+class BSTree:
   def __init__(self):
     self.root = None
 
@@ -120,6 +122,7 @@ class BinarySearchTree:
 
   def insert(self, key, value):
     self.root = self.__insert(self.root, key, value)
+    log_operation(key)
 
   def search(self, key):
     result = self.__search(self.root, key)

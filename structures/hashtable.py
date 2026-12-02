@@ -1,3 +1,6 @@
+import json
+from logger import log_operation
+
 _DELETED = object()
 
 class MyHashTable:
@@ -15,7 +18,8 @@ class MyHashTable:
   def hash2(self, key):
     return 1 + (hash(key) % (self.capacity - 1))
 
-  def is_prime(self, n):
+  @staticmethod
+  def is_prime(n):
     if n < 2:
       return False
 
@@ -82,6 +86,8 @@ class MyHashTable:
 
     if is_new and self.size / self.capacity > 0.7:
       self.rehash()
+    
+    log_operation(key)
 
   def get(self, key):
     i = 0
@@ -145,3 +151,24 @@ class MyHashTable:
     for item in self.table:
       if item is not None and item is not _DELETED:
         yield item
+
+  def save_to_json(self, filename):
+    data = [
+      {"key": key, "value": value}
+      for key, value in self.items()
+    ]
+
+    with open(filename, "w", encoding="utf-8") as file:
+      json.dump(data, file, ensure_ascii=False, indent=4)
+
+  @classmethod
+  def load_from_json(cls, filename):
+    with open(filename, "r", encoding="utf-8") as file:
+      data = json.load(file)
+
+    hash_table = cls()
+
+    for item in data:
+      hash_table.put(item["key"], item["value"])
+
+    return hash_table
