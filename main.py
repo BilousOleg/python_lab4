@@ -60,10 +60,9 @@ def test_hash_table():
   console.print("[yellow]Loading hash table from pickle[/yellow]")
   parsed_hash_table = parse_from_pickle(pickle_filename)
 
-  print(parsed_hash_table.table)
-  #console.print("[yellow]Parsed hash table content[/yellow]")
-  #for key, value in parsed_hash_table.items():
-    #console.print(f"{key}: {value}")
+  console.print("[yellow]Parsed hash table content[/yellow]")
+  for key, value in parsed_hash_table.items():
+    console.print(f"{key}: {value}")
 
 def test_bst():
   console.print("\n[yellow]Starting binary search tree testing[/yellow]")
