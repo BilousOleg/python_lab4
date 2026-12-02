@@ -1,7 +1,14 @@
 import json
 from logger import log_operation
 
-_DELETED = object()
+class Deleted:
+  def __reduce__(self):
+    return get_deleted, ()
+
+def get_deleted():
+  return _DELETED
+
+_DELETED = Deleted()
 
 class MyHashTable:
   def __init__(self, capacity=11):

@@ -1,6 +1,7 @@
 import json
 from rich.console import Console
 from structures import MyHashTable, BSTree
+from serialize import serialize_to_pickle, parse_from_pickle
 
 console = Console()
 console.print("[green]Modules successfully imported[/green]")
@@ -37,6 +38,7 @@ def test_hash_table():
   for key, value in hash_table.items():
     console.print(f"{key}: {value}")
 
+  # json
   filename = "hash_table.json"
 
   console.print("[yellow]Saving hash table to json[/yellow]")
@@ -48,6 +50,20 @@ def test_hash_table():
   console.print("[yellow]Loaded hash table content[/yellow]")
   for key, value in loaded_hash_table.items():
     console.print(f"{key}: {value}")
+
+  # pickle
+  pickle_filename = "hash_table.pkl"
+
+  console.print("[yellow]Saving hash table to pickle[/yellow]")
+  serialize_to_pickle(hash_table, pickle_filename)
+
+  console.print("[yellow]Loading hash table from pickle[/yellow]")
+  parsed_hash_table = parse_from_pickle(pickle_filename)
+
+  print(parsed_hash_table.table)
+  #console.print("[yellow]Parsed hash table content[/yellow]")
+  #for key, value in parsed_hash_table.items():
+    #console.print(f"{key}: {value}")
 
 def test_bst():
   console.print("\n[yellow]Starting binary search tree testing[/yellow]")
